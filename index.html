@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Learn - تعلم الكتابة السريعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00f5ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #9d00ff;
+            --neon-green: #00ff88;
+            --neon-orange: #ff6600;
+            --dark-bg: #0a0a0f;
+            --dark-surface: #12121a;
+            --dark-card: #1a1a25;
+            --text-light: #e0e0e0;
+            --text-dim: #888;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 245, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(157, 0, 255, 0.03) 0%, transparent 50%);
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Grid Lines */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.95) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { box-shadow: 0 0 30px rgba(0, 245, 255, 0.5); }
+            100% { box-shadow: 0 0 50px rgba(255, 0, 255, 0.5); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 10px;
+            background: var(--dark-card);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .lang-btn {
+            padding: 10px 25px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--neon-cyan);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 50px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 15px 35px;
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(157, 0, 255, 0.2));
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.2);
+        }
+
+        .nav-tab:hover:not(.active) {
+            border-color: var(--neon-purple);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 0, 255, 0.5)); }
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 40px rgba(0, 245, 255, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        /* Learning Steps */
+        .steps-container {
+            display: grid;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .step-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .step-card:hover {
+            border-color: var(--neon-purple);
+            transform: translateX(-5px);
+            box-shadow: 5px 0 30px rgba(157, 0, 255, 0.2);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .step-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--neon-cyan);
+        }
+
+        .step-content p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Keyboard Visualization */
+        .keyboard-section {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .keyboard-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--neon-cyan);
+        }
+
+        .keyboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .key {
+            min-width: 50px;
+            height: 50px;
+            background: var(--dark-surface);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .key:hover {
+            background: rgba(0, 245, 255, 0.1);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .key.active {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--dark-bg);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            z-index: 10;
+        }
+
+        .key .ar-letter {
+            font-size: 12px;
+            color: var(--neon-pink);
+        }
+
+        .key .en-letter {
+            font-size: 14px;
+            color: var(--neon-cyan);
+        }
+
+        .key.space {
+            min-width: 300px;
+        }
+
+        .key.tab, .key.caps, .key.shift, .key.enter, .key.backspace {
+            min-width: 80px;
+            font-size: 11px;
+        }
+
+        /* Finger Colors Legend */
+        .finger-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .finger-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--dark-surface);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 245, 255, 0.1);
+        }
+
+        .finger-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .finger-color.pinky { background: #ff6b6b; }
+        .finger-color.ring { background: #feca57; }
+        .finger-color.middle { background: #48dbfb; }
+        .finger-color.index { background: #1dd1a1; }
+        .finger-color.thumb { background: #ff9ff3; }
+
+        /* Hand Position Guide */
+        .hands-guide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .hand-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .hand-card h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--neon-pink);
+        }
+
+        .hand-visual {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            margin: 0 auto 25px;
+        }
+
+        .hand-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .finger-indicator {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--dark-bg);
+            animation: fingerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes fingerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Typing Practice Section */
+        .practice-section {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+        }
+
+        .practice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .practice-title {
+            font-size: 28px;
+            color: var(--neon-cyan);
+        }
+
+        .practice-stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .practice-stat {
+            text-align: center;
+        }
+
+        .practice-stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .practice-stat-value.wpm { color: var(--neon-green); }
+        .practice-stat-value.accuracy { color: var(--neon-orange); }
+
+        .practice-stat-label {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .text-display {
+            background: var(--dark-surface);
+            border: 2px solid rgba(0, 245, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            font-size: 22px;
+            line-height: 2;
+            direction: rtl;
+            min-height: 120px;
+        }
+
+        .text-display.english {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .char {
+            transition: all 0.1s ease;
+        }
+
+        .char.correct {
+            color: var(--neon-green);
+        }
+
+        .char.incorrect {
+            color: #ff4757;
+            text-decoration: underline;
+        }
+
+        .char.current {
+            background: rgba(0, 245, 255, 0.3);
+            border-radius: 3px;
+            animation: blink 0.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { background: rgba(0, 245, 255, 0.3); }
+            50% { background: rgba(0, 245, 255, 0.5); }
+        }
+
+        .input-area {
+            width: 100%;
+            background: var(--dark-surface);
+            border: 2px solid rgba(0, 245, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 20px;
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-area:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.2);
+        }
+
+        .practice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .control-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn.primary {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--dark-bg);
+        }
+
+        .control-btn.primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+        }
+
+        .control-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .control-btn.secondary:hover {
+            background: rgba(255, 0, 255, 0.1);
+        }
+
+        /* Lessons Section */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .lesson-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .lesson-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.15);
+        }
+
+        .lesson-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(157, 0, 255, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+        }
+
+        .lesson-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .lesson-desc {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .lesson-progress {
+            margin-top: 20px;
+            height: 6px;
+            background: var(--dark-surface);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .lesson-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .tip-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 245, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+        }
+
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 245, 255, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .tip-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        .tip-text {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 10;
+            padding: 50px;
+            margin-top: 60px;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 15, 0.95) 30%);
+            border-top: 1px solid rgba(0, 245, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--dark-bg);
+        }
+
+        .footer-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-desc {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        .footer-copyright {
+            text-align: center;
+        }
+
+        .copyright-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--neon-cyan);
+        }
+
+        .copyright-text-en {
+            font-size: 16px;
+            color: var(--neon-pink);
+            margin-bottom: 10px;
+        }
+
+        .copyright-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--neon-green);
+            margin-top: 15px;
+        }
+
+        .copyright-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--dark-card);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 245, 255, 0.1);
+        }
+
+        .copyright-line span {
+            font-size: 20px;
+        }
+
+        /* Progress Bar Animation */
+        .progress-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--dark-surface);
+            z-index: 100;
+        }
+
+        .progress-bar-animated {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Results Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 500px;
+            text-align: center;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .modal-stat {
+            background: var(--dark-surface);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .modal-stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+
+        .modal-stat-label {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .lessons-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 15px 20px; flex-direction: column; gap: 20px; }
+            .main-container { padding: 20px; }
+            .hero-title { font-size: 36px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .hands-guide { grid-template-columns: 1fr; }
+            .lessons-grid { grid-template-columns: 1fr; }
+            .tips-container { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Level Indicator */
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(157, 0, 255, 0.1));
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--neon-cyan);
+        }
+
+        /* Difficulty Selector */
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .difficulty-btn {
+            padding: 12px 30px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            background: var(--dark-surface);
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .difficulty-btn.beginner:hover, .difficulty-btn.beginner.active {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .difficulty-btn.intermediate:hover, .difficulty-btn.intermediate.active {
+            border-color: var(--neon-orange);
+            color: var(--neon-orange);
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+        }
+
+        .difficulty-btn.advanced:hover, .difficulty-btn.advanced.active {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        /* Animated Counter */
+        .counter-animated {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .counter-animated.updating {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-animation">
+        <div class="progress-bar-animated" id="progressBar"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div>
+                <div class="logo-text">NEON LEARN</div>
+                <div class="logo-subtitle">تعلم الكتابة السريعة</div>
+            </div>
+        </div>
+        <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="ar">العربية</button>
+            <button class="lang-btn" data-lang="en">English</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="home">🏠 الرئيسية</button>
+            <button class="nav-tab" data-section="basics">📖 الأساسيات</button>
+            <button class="nav-tab" data-section="lessons">📚 الدروس</button>
+            <button class="nav-tab" data-section="practice">⌨️ التدريب</button>
+            <button class="nav-tab" data-section="tips">💡 نصائح</button>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1 class="hero-title">تعلم الكتابة السريعة على الكيبورد</h1>
+                <p class="hero-subtitle">
+                    اكتشف فن الكتابة السريعة مع نظام تعليمي متكامل يأخذك من المبتدئ إلى المحترف
+                    <br>
+                    تعلم الوضعية الصحيحة للأصابع وزد سرعتك ودقتك في الكتابة
+                </p>
+                <div class="level-badge">
+                    <span>⭐</span>
+                    <span>المستوى: <span id="currentLevel">مبتدئ</span></span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value counter-animated" id="statWpm">0</div>
+                    <div class="stat-label">كلمة في الدقيقة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value counter-animated" id="statAccuracy">0%</div>
+                    <div class="stat-label">نسبة الدقة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value counter-animated" id="statLessons">0</div>
+                    <div class="stat-label">دروس مكتملة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value counter-animated" id="statStreak">0</div>
+                    <div class="stat-label">أيام متتالية</div>
+                </div>
+            </div>
+
+            <!-- Quick Start Steps -->
+            <h2 style="font-size: 28px; margin-bottom: 30px; color: var(--neon-cyan); text-align: center;">🚀 خطوات البدء السريع</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>تعلم وضعية الأصابع الصحيحة</h3>
+                        <p>ضع أصابعك على المفاتيح الأساسية (الصف الرئيسي). لأصابع اليد اليمنى: التاء والباء والياء والألف على التوالي من الخنصر إلى السبابة. لأصابع اليد اليسرى: الضاد والجيم والكاف واللام. هذا هو الوضع الأساسي الذي ستبدأ منه وتعود إليه دائماً.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>تدرب على الصف الرئيسي أولاً</h3>
+                        <p>ابدأ بالتدرب على مفاتيح الصف الرئيسي فقط حتى تتعود أصابعك على المواقع الصحيحة. ركز على الدقة أولاً وليس السرعة. استخدم كل إصبع للمفتاح المخصص له ولا تنظر إلى الكيبورد أثناء الكتابة.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>انتقل إلى الصفوف الأخرى تدريجياً</h3>
+                        <p>بعد إتقان الصف الرئيسي، ابدأ بإضافة مفاتيح الصف العلوي والسفلي. تعلم كيفية تحريك أصابعك من وإلى الصف الرئيسي بحركة طبيعية وسلسة دون النظر للكيبورد.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>تدرب يومياً وقيّم تقدمك</h3>
+                        <p> خصص 15-30 دقيقة يومياً للتدريب. تتبع سرعتك ودقتك ولاحظ تحسنك المستمر. لا تستعجل النتائج فالتعلم يحتاج صبراً وممارسة مستمرة. مع الوقت ستصبح الكتابة السريعة طبيعة ثانية لك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Basics Section -->
+        <section id="basics" class="section">
+            <h2 style="font-size: 32px; margin-bottom: 30px; color: var(--neon-cyan); text-align: center;">📖 الأساسيات - وضعية الأصابع</h2>
+            
+            <!-- Keyboard Visualization -->
+            <div class="keyboard-section">
+                <h3 class="keyboard-title">تخطيط الكيبورد وتوزيع الأصابع</h3>
+                <div class="keyboard-container" id="keyboard">
+                    <div class="keyboard-row">
+                        <div class="key"><span class="ar-letter">ذ</span><span class="en-letter">`</span></div>
+                        <div class="key"><span class="ar-letter">1</span><span class="en-letter">1</span></div>
+                        <div class="key"><span class="ar-letter">2</span><span class="en-letter">2</span></div>
+                        <div class="key"><span class="ar-letter">3</span><span class="en-letter">3</span></div>
+                        <div class="key"><span class="ar-letter">4</span><span class="en-letter">4</span></div>
+                        <div class="key"><span class="ar-letter">5</span><span class="en-letter">5</span></div>
+                        <div class="key"><span class="ar-letter">6</span><span class="en-letter">6</span></div>
+                        <div class="key"><span class="ar-letter">7</span><span class="en-letter">7</span></div>
+                        <div class="key"><span class="ar-letter">8</span><span class="en-letter">8</span></div>
+                        <div class="key"><span class="ar-letter">9</span><span class="en-letter">9</span></div>
+                        <div class="key"><span class="ar-letter">0</span><span class="en-letter">0</span></div>
+                        <div class="key"><span class="ar-letter">-</span><span class="en-letter">-</span></div>
+                        <div class="key"><span class="ar-letter">=</span><span class="en-letter">=</span></div>
+                        <div class="key backspace">Backspace</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key tab">Tab</div>
+                        <div class="key"><span class="ar-letter">ض</span><span class="en-letter">Q</span></div>
+                        <div class="key"><span class="ar-letter">ص</span><span class="en-letter">W</span></div>
+                        <div class="key"><span class="ar-letter">ث</span><span class="en-letter">E</span></div>
+                        <div class="key"><span class="ar-letter">ق</span><span class="en-letter">R</span></div>
+                        <div class="key"><span class="ar-letter">ف</span><span class="en-letter">T</span></div>
+                        <div class="key"><span class="ar-letter">غ</span><span class="en-letter">Y</span></div>
+                        <div class="key"><span class="ar-letter">ع</span><span class="en-letter">U</span></div>
+                        <div class="key"><span class="ar-letter">ه</span><span class="en-letter">I</span></div>
+                        <div class="key"><span class="ar-letter">خ</span><span class="en-letter">O</span></div>
+                        <div class="key"><span class="ar-letter">ح</span><span class="en-letter">P</span></div>
+                        <div class="key"><span class="ar-letter">ج</span><span class="en-letter">[</span></div>
+                        <div class="key"><span class="ar-letter">د</span><span class="en-letter">]</span></div>
+                        <div class="key"><span class="ar-letter">\\</span><span class="en-letter">\\</span></div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key caps">Caps</div>
+                        <div class="key home-key"><span class="ar-letter">ش</span><span class="en-letter">A</span></div>
+                        <div class="key home-key"><span class="ar-letter">س</span><span class="en-letter">S</span></div>
+                        <div class="key home-key"><span class="ar-letter">ي</span><span class="en-letter">D</span></div>
+                        <div class="key home-key"><span class="ar-letter">ب</span><span class="en-letter">F</span></div>
+                        <div class="key"><span class="ar-letter">ل</span><span class="en-letter">G</span></div>
+                        <div class="key"><span class="ar-letter">ا</span><span class="en-letter">H</span></div>
+                        <div class="key home-key"><span class="ar-letter">ت</span><span class="en-letter">J</span></div>
+                        <div class="key home-key"><span class="ar-letter">ن</span><span class="en-letter">K</span></div>
+                        <div class="key home-key"><span class="ar-letter">م</span><span class="en-letter">L</span></div>
+                        <div class="key"><span class="ar-letter">ك</span><span class="en-letter">;</span></div>
+                        <div class="key"><span class="ar-letter">ط</span><span class="en-letter">'</span></div>
+                        <div class="key enter">Enter</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key shift">Shift</div>
+                        <div class="key"><span class="ar-letter">ئ</span><span class="en-letter">Z</span></div>
+                        <div class="key"><span class="ar-letter">ء</span><span class="en-letter">X</span></div>
+                        <div class="key"><span class="ar-letter">ؤ</span><span class="en-letter">C</span></div>
+                        <div class="key"><span class="ar-letter">ر</span><span class="en-letter">V</span></div>
+                        <div class="key"><span class="ar-letter">لا</span><span class="en-letter">B</span></div>
+                        <div class="key"><span class="ar-letter">ى</span><span class="en-letter">N</span></div>
+                        <div class="key"><span class="ar-letter">ة</span><span class="en-letter">M</span></div>
+                        <div class="key"><span class="ar-letter">و</span><span class="en-letter">,</span></div>
+                        <div class="key"><span class="ar-letter">ز</span><span class="en-letter">.</span></div>
+                        <div class="key"><span class="ar-letter">ظ</span><span class="en-letter">/</span></div>
+                        <div class="key shift">Shift</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key">Ctrl</div>
+                        <div class="key">Alt</div>
+                        <div class="key space">Space</div>
+                        <div class="key">Alt</div>
+                        <div class="key">Ctrl</div>
+                    </div>
+                </div>
+                
+                <div class="finger-legend">
+                    <div class="finger-item">
+                        <div class="finger-color pinky"></div>
+                        <span>الخنصر</span>
+                    </div>
+                    <div class="finger-item">
+                        <div class="finger-color ring"></div>
+                        <span>البنصر</span>
+                    </div>
+                    <div class="finger-item">
+                        <div class="finger-color middle"></div>
+                        <span>الوسطى</span>
+                    </div>
+                    <div class="finger-item">
+                        <div class="finger-color index"></div>
+                        <span>السبابة</span>
+                    </div>
+                    <div class="finger-item">
+                        <div class="finger-color thumb"></div>
+                        <span>الإبهام</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hand Position Guide -->
+            <div class="hands-guide">
+                <div class="hand-card">
+                    <h3>👆 اليد اليمنى</h3>
+                    <div class="hand-visual">
+                        <svg viewBox="0 0 280 200" class="hand-svg">
+                            <!-- Palm -->
+                            <ellipse cx="200" cy="130" rx="70" ry="50" fill="#1a1a25" stroke="#00f5ff" stroke-width="2"/>
+                            <!-- Thumb -->
+                            <ellipse cx="130" cy="110" rx="25" ry="45" fill="#1a1a25" stroke="#ff9ff3" stroke-width="2" transform="rotate(-30 130 110)"/>
+                            <!-- Index -->
+                            <rect x="155" y="30" width="22" height="70" rx="11" fill="#1a1a25" stroke="#1dd1a1" stroke-width="2"/>
+                            <!-- Middle -->
+                            <rect x="185" y="20" width="22" height="80" rx="11" fill="#1a1a25" stroke="#48dbfb" stroke-width="2"/>
+                            <!-- Ring -->
+                            <rect x="215" y="30" width="22" height="70" rx="11" fill="#1a1a25" stroke="#feca57" stroke-width="2"/>
+                            <!-- Pinky -->
+                            <rect x="245" y="45" width="18" height="55" rx="9" fill="#1a1a25" stroke="#ff6b6b" stroke-width="2"/>
+                            <!-- Labels -->
+                            <text x="166" y="15" fill="#1dd1a1" font-size="12" text-anchor="middle">ت / J</text>
+                            <text x="196" y="10" fill="#48dbfb" font-size="12" text-anchor="middle">ن / K</text>
+                            <text x="226" y="20" fill="#feca57" font-size="12" text-anchor="middle">م / L</text>
+                            <text x="254" y="35" fill="#ff6b6b" font-size="12" text-anchor="middle">ك / ;</text>
+                        </svg>
+                    </div>
+                    <p style="color: var(--text-dim); line-height: 1.8;">
+                        <strong style="color: var(--neon-green);">السبابة:</strong> التاء (J) والنون (K) مع الحركة للأعلى والأسفل<br>
+                        <strong style="color: var(--neon-cyan);">الوسطى:</strong> النون (K)<br>
+                        <strong style="color: var(--neon-orange);">البنصر:</strong> الميم (L)<br>
+                        <strong style="color: #ff6b6b;">الخنصر:</strong> الكاف والطاء والأرقام<br>
+                        <strong style="color: #ff9ff3;">الإبهام:</strong> مسافة فقط
+                    </p>
+                </div>
+                <div class="hand-card">
+                    <h3>👆 اليد اليسرى</h3>
+                    <div class="hand-visual">
+                        <svg viewBox="0 0 280 200" class="hand-svg">
+                            <!-- Palm -->
+                            <ellipse cx="80" cy="130" rx="70" ry="50" fill="#1a1a25" stroke="#00f5ff" stroke-width="2"/>
+                            <!-- Thumb -->
+                            <ellipse cx="150" cy="110" rx="25" ry="45" fill="#1a1a25" stroke="#ff9ff3" stroke-width="2" transform="rotate(30 150 110)"/>
+                            <!-- Pinky -->
+                            <rect x="17" y="45" width="18" height="55" rx="9" fill="#1a1a25" stroke="#ff6b6b" stroke-width="2"/>
+                            <!-- Ring -->
+                            <rect x="43" y="30" width="22" height="70" rx="11" fill="#1a1a25" stroke="#feca57" stroke-width="2"/>
+                            <!-- Middle -->
+                            <rect x="73" y="20" width="22" height="80" rx="11" fill="#1a1a25" stroke="#48dbfb" stroke-width="2"/>
+                            <!-- Index -->
+                            <rect x="103" y="30" width="22" height="70" rx="11" fill="#1a1a25" stroke="#1dd1a1" stroke-width="2"/>
+                            <!-- Labels -->
+                            <text x="26" y="35" fill="#ff6b6b" font-size="12" text-anchor="middle">ش / A</text>
+                            <text x="54" y="20" fill="#feca57" font-size="12" text-anchor="middle">س / S</text>
+                            <text x="84" y="10" fill="#48dbfb" font-size="12" text-anchor="middle">ي / D</text>
+                            <text x="114" y="20" fill="#1dd1a1" font-size="12" text-anchor="middle">ب / F</text>
+                        </svg>
+                    </div>
+                    <p style="color: var(--text-dim); line-height: 1.8;">
+                        <strong style="color: #ff6b6b;">الخنصر:</strong> الشين والأرقام والرموز<br>
+                        <strong style="color: var(--neon-orange);">البنصر:</strong> السين (S)<br>
+                        <strong style="color: var(--neon-cyan);">الوسطى:</strong> الياء (D)<br>
+                        <strong style="color: var(--neon-green);">السبابة:</strong> الباء (F) واللام مع الحركة<br>
+                        <strong style="color: #ff9ff3;">الإبهام:</strong> مسافة فقط
+                    </p>
+                </div>
+            </div>
+
+            <!-- Positioning Tips -->
+            <div class="keyboard-section">
+                <h3 class="keyboard-title">🎯 القواعد الذهبية للوضعية الصحيحة</h3>
+                <div class="tips-container">
+                    <div class="tip-card">
+                        <div class="tip-icon">🪑</div>
+                        <h4 class="tip-title">وضعية الجلوس</h4>
+                        <p class="tip-text">اجلس بظهر مستقيم مع الحفاظ على مسافة 45-70 سم بين عينيك والشاشة. اجعل مستوى عينيك مع الجزء العلوي من الشاشة، وحافظ على زاوية 90 درجة في مرفقيك. القدمان يجب أن تكونا مسطحتين على الأرض.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">✋</div>
+                        <h4 class="tip-title">وضعية اليدين</h4>
+                        <p class="tip-text">ارفع معصميك قليلاً فوق الكيبورد بحيث تكون أصابعك منحنية بشكل طبيعي. لا تضغط بشدة على المفاتيح بل اضغط برفق. حافظ على استرخاء كتفيك وذراعيك أثناء الكتابة.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">👀</div>
+                        <h4 class="tip-title">لا تنظر للكيبورد</h4>
+                        <p class="tip-text">تعلم الكتابة دون النظر للكيبورد هو سر السرعة. استخدم نتوءات المفاتيح (F و J) لتحديد موضع أصابعك السبابة. مع الممارسة ستتذكر مواقع جميع المفاتيح تلقائياً.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🔄</div>
+                        <h4 class="tip-title">العودة للموضع الأساسي</h4>
+                        <p class="tip-text">بعد كتابة أي حرف، عُد بأصابعك فوراً إلى الموضع الأساسي على الصف الرئيسي. هذه العادة تضمن الدقة وتزيد السرعة مع الوقت. لا تترك أصابعك تائهة فوق الكيبورد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section id="lessons" class="section">
+            <h2 style="font-size: 32px; margin-bottom: 30px; color: var(--neon-cyan); text-align: center;">📚 الدروس التعليمية</h2>
+            
+            <div class="difficulty-selector">
+                <button class="difficulty-btn beginner active" data-difficulty="beginner">مبتدئ</button>
+                <button class="difficulty-btn intermediate" data-difficulty="intermediate">متوسط</button>
+                <button class="difficulty-btn advanced" data-difficulty="advanced">متقدم</button>
+            </div>
+
+            <div class="lessons-grid" id="lessonsGrid">
+                <!-- Lessons will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="section">
+            <h2 style="font-size: 32px; margin-bottom: 30px; color: var(--neon-cyan); text-align: center;">⌨️ تدريب الكتابة</h2>
+            
+            <div class="practice-section">
+                <div class="practice-header">
+                    <h3 class="practice-title">تمرين الكتابة الحية</h3>
+                    <div class="practice-stats">
+                        <div class="practice-stat">
+                            <div class="practice-stat-value wpm" id="liveWpm">0</div>
+                            <div class="practice-stat-label">كلمة/دقيقة</div>
+                        </div>
+                        <div class="practice-stat">
+                            <div class="practice-stat-value accuracy" id="liveAccuracy">100%</div>
+                            <div class="practice-stat-label">الدقة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-display" id="textDisplay">
+                    <!-- Text will be populated -->
+                </div>
+
+                <input type="text" class="input-area" id="inputArea" placeholder="ابدأ الكتابة هنا..." autocomplete="off">
+
+                <div class="practice-controls">
+                    <button class="control-btn primary" id="startBtn">ابدأ التدريب</button>
+                    <button class="control-btn secondary" id="resetBtn">إعادة</button>
+                    <button class="control-btn secondary" id="newTextBtn">نص جديد</button>
+                </div>
+            </div>
+
+            <!-- Live Keyboard -->
+            <div class="keyboard-section" style="margin-top: 40px;">
+                <h3 class="keyboard-title">الكيبورد التفاعلي - تتبع أصابعك</h3>
+                <div class="keyboard-container" id="liveKeyboard">
+                    <!-- Same keyboard layout will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips" class="section">
+            <h2 style="font-size: 32px; margin-bottom: 30px; color: var(--neon-cyan); text-align: center;">💡 نصائح الخبراء</h2>
+            
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <h4 class="tip-title">الدقة قبل السرعة</h4>
+                    <p class="tip-text">لا تستعجل في زيادة السرعة على حساب الدقة. ابدأ بضمان دقة 95% أو أعلى قبل محاولة زيادة السرعة. الكتابة الخاطئة تحتاج وقتاً للتصحيح، مما يبطئك في النهاية. ركز على الكتابة الصحيحة وستزداد السرعة تلقائياً مع الممارسة.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">⏰</div>
+                    <h4 class="tip-title">التدريب المنتظم</h4>
+                    <p class="tip-text">التدريب لمدة 15-30 دقيقة يومياً أفضل من التدريب لساعات طويلة مرة واحدة. العقل والأصابع يحتاجان وقتاً لبناء الذاكرة العضلية. حافظ على روتين يومي للتدريب حتى لو كان قصيراً.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🏃</div>
+                    <h4 class="tip-title">خذ استراحات</h4>
+                    <p class="tip-text">خذ استراحة قصيرة كل 20-30 دقيقة لتجنب إجهاد العين واليدين. مارس تمارين stretching لأصابعك ومعصميك. الإجهاد يؤثر سلباً على سرعتك ودقتك.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📊</div>
+                    <h4 class="tip-title">تتبع تقدمك</h4>
+                    <p class="tip-text">سجل سرعتك ودقتك يومياً لترى تحسنك. لا تقارن نفسك بالآخرين بل قارن نفسك بأدائك السابق. التحسن البطيء والمستمر أفضل من التقدم السريع غير المستقر.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎵</div>
+                    <h4 class="tip-title">تجنب التوتر</h4>
+                    <p class="tip-text">حافظ على استرخاء يديك وكتفيك أثناء الكتابة. التوتر العضلي يبطئ حركة أصابعك ويسبب التعب. تنفس بعمق وابتعد عن أي ضغط نفسي أثناء التدريب.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎮</div>
+                    <h4 class="tip-title">اجعلها ممتعة</h4>
+                    <p class="tip-text">استخدم ألعاب الكتابة المتاحة عبر الإنترنت أو تحدَّ نفسك بكتابة نصوصك المفضلة. التعلم يصبح أكثر فعالية عندما يكون ممتعاً. جرب كتابة أغاني أو مقاطع من كتب تحبها.</p>
+                </div>
+            </div>
+
+            <!-- Speed Benchmarks -->
+            <div class="keyboard-section">
+                <h3 class="keyboard-title">📈 معايير السرعة</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🐢</div>
+                        <div class="stat-value">10-20</div>
+                        <div class="stat-label">مبتدئ (كلمة/دقيقة)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚶</div>
+                        <div class="stat-value">20-40</div>
+                        <div class="stat-label">متوسط (كلمة/دقيقة)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏃</div>
+                        <div class="stat-value">40-60</div>
+                        <div class="stat-label">جيد (كلمة/دقيقة)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value">60+</div>
+                        <div class="stat-label">محترف (كلمة/دقيقة)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Results Modal -->
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal-content">
+            <h2 class="modal-title">🎉 أحسنت!</h2>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalWpm">0</div>
+                    <div class="modal-stat-label">كلمة/دقيقة</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalAccuracy">0%</div>
+                    <div class="modal-stat-label">الدقة</div>
+                </div>
+            </div>
+            <button class="control-btn primary" id="closeModal">تدريب آخر</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">N</div>
+                    <span class="footer-logo-text">NEON LEARN</span>
+                </div>
+                <p class="footer-desc">
+                    منصة تعليمية متكاملة لتعلم الكتابة السريعة على الكيبورد. 
+                    طور مهاراتك في الكتابة باللغتين العربية والإنجليزية مع نظام تعليمي تفاعلي وشامل.
+                </p>
+            </div>
+            <div class="footer-copyright">
+                <div class="copyright-text">تمت البرمجة بواسطة: علي عدنان كاظم</div>
+                <div class="copyright-text-en">Developed by: Ali Adnan Kadhim</div>
+                <div class="copyright-line">
+                    <span>©</span>
+                    <span class="copyright-year">2026</span>
+                    <span>NEON LEARN - جميع الحقوق محفوظة</span>
+                </div>
+                <div style="margin-top: 15px; color: var(--text-dim); font-size: 14px;">
+                    All Rights Reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Management
+        let currentLang = 'ar';
+        const translations = {
+            ar: {
+                home: '🏠 الرئيسية',
+                basics: '📖 الأساسيات',
+                lessons: '📚 الدروس',
+                practice: '⌨️ التدريب',
+                tips: '💡 نصائح',
+                placeholder: 'ابدأ الكتابة هنا...',
+                start: 'ابدأ التدريب',
+                reset: 'إعادة',
+                newText: 'نص جديد',
+                wpm: 'كلمة/دقيقة',
+                accuracy: 'الدقة',
+                beginner: 'مبتدئ',
+                intermediate: 'متوسط',
+                advanced: 'متقدم'
+            },
+            en: {
+                home: '🏠 Home',
+                basics: '📖 Basics',
+                lessons: '📚 Lessons',
+                practice: '⌨️ Practice',
+                tips: '💡 Tips',
+                placeholder: 'Start typing here...',
+                start: 'Start Training',
+                reset: 'Reset',
+                newText: 'New Text',
+                wpm: 'WPM',
+                accuracy: 'Accuracy',
+                beginner: 'Beginner',
+                intermediate: 'Intermediate',
+                advanced: 'Advanced'
+            }
+        };
+
+        // Text samples - مجموعة ضخمة من النصوص المتنوعة
+        const textSamples = {
+            ar: {
+                beginner: [
+                    // تمارين الحروف الأساسية
+                    'بابا بابا بابا نان نان نان',
+                    'تت تت تت نن نن نن مم مم مم',
+                    'باباب تتتت نانان مممم',
+                    'بيت بيت بيت باب باب باب',
+                    'ممت متت نتت تنن ننن',
+                    'توت توت توت نوم نوم نوم',
+                    'تمر تمر تمر تمر تمر',
+                    'بنن بنن بنن متت متت',
+                    // كلمات بسيطة
+                    'بابا ماما نانا توتا',
+                    'بيت بيت بيت باب باب',
+                    'تمر تمر حلو حلو',
+                    'ماء ماء نهر نهر',
+                    'شمس شمس قمر قمر',
+                    'نجمة نجمة سحاب سحاب',
+                    // جمل قصيرة جداً
+                    'سلام سلام سلام عليكم',
+                    'صباح صباح صباح خير',
+                    'شكرا شكرا شكرا جزيلا',
+                    'أهلا أهلا أهلا وسهلا',
+                    'مرحبا مرحبا مرحبا بكم',
+                    // تمارين الصف الرئيسي
+                    'ششش سسس ييي ببب للل',
+                    'شسيب شسيب شسيب لللا',
+                    'بابا ساسا يشيش للل',
+                    'شباب شباب شباب سلال',
+                    'يسار يسار يمين يمين',
+                    // كلمات مركبة
+                    'بيبان بيبان سلال سلال',
+                    'نشاط نشاط عمل عمل',
+                    'لبن لبن شاش شاش',
+                    'بنان بنان شاش شاش'
+                ],
+                intermediate: [
+                    // جمل متوسطة - تحيات وأداب
+                    'السلام عليكم ورحمة الله وبركاته',
+                    'صباح الخير يا صديقي العزيز',
+                    'مساء النور والسرور والسعادة',
+                    'أهلا وسهلا بكم في موقعنا',
+                    'شكرا جزيلا على حسن ضيافتكم',
+                    // جمل عن التعلم والتعليم
+                    'تعلم الكتابة السريعة مهارة مهمة جداً',
+                    'الممارسة اليومية تجعل الكتابة أسهل وأسرع',
+                    'الكمبيوتر أداة فعالة للعمل والتعلم والتواصل',
+                    'الصبر والمثابرة مفتاح النجاح في التعلم',
+                    'التعلم المستمر هو سر التميز والإبداع',
+                    // جمل عن التكنولوجيا
+                    'الحاسوب آلة ذكية تساعدنا في العمل',
+                    'الإنترنت شبكة عالمية تربط العالم',
+                    'الهاتف الذكي أصبح ضرورة في حياتنا',
+                    'التكنولوجيا تغير عالمنا بسرعة كبيرة',
+                    'البرمجة مهارة مهمة في العصر الحديث',
+                    // جمل عن الحياة اليومية
+                    'النوم المبكر والاستيقاظ المبكر مفيد للصحة',
+                    'الرياضة اليومية تحافظ على لياقة الجسم',
+                    'القراءة توسع المدارك وتثري الثقافة',
+                    'الصدق والوفاء من أجمل الأخلاق',
+                    'الاحترام المتبني أساس العلاقات الناجحة',
+                    // جمل عن الطبيعة
+                    'الشمس تشرق كل صباح من المشرق',
+                    'القمر يضيء ليلا بضوء فضي جميل',
+                    'النجوم تتلألأ في السماء الصافية',
+                    'البحار والأنهار مصدر للمياه العذبة',
+                    'الجبال الشاهقة تعانق عنان السماء',
+                    // جمل عن العلم والمعرفة
+                    'العلم نور يضيء دروب الحياة',
+                    'المعرفة كنز لا يفنى ولا يفقد',
+                    'الكتاب خير صديق للإنسان',
+                    'المعلم يبني الأجيال ويصنع المستقبل',
+                    'المدرسة بيت العلم والمعرفة',
+                    // حكم وأمثال
+                    'الوقت كالسيف إن لم تقطعه قطعك',
+                    'العلم في الصغر كالنقش على الحجر',
+                    'من جد وجد ومن زرع حصد',
+                    'الصبر مفتاح الفرج والنجاح',
+                    'خير الكلام ما قل ودل',
+                    // جمل متنوعة
+                    'الصداقة الحقيقية كنز ثمين في الحياة',
+                    'النجاح يبدأ بخطوة واحدة صغيرة',
+                    'الأمل يضيء الطريق حتى في أحلك الظروف',
+                    'العمل الجاد هو طريق تحقيق الأحلام',
+                    'الإخلاص في العمل يجلب النجاح والرضا'
+                ],
+                advanced: [
+                    // فقرات طويلة عن التعلم والتعليم
+                    'إن تعلم الكتابة السريعة على لوحة المفاتيح يعتبر من أهم المهارات في العصر الرقمي، حيث يساعد على زيادة الإنتاجية وتوفير الوقت في إنجاز المهام اليومية، ويُعد استثماراً ممتازاً في تطوير المهارات الشخصية والمهنية على حد سواء',
+                    'تتطلب الكتابة السريعة ممارسة مستمرة وتركيزاً عالياً، ومع الوقت تصبح أصابعك قادرة على تذكر مواقع المفاتيح دون الحاجة للنظر إلى الكيبورد، مما يتيح لك التركيز على المحتوى الذي تكتبه بدلاً من التفكير في موضع كل حرف',
+                    'السر في الكتابة السريعة يكمن في استخدام جميع الأصابع بالتساوي والحفاظ على الوضعية الصحيحة لليدين، مما يقلل من التعب والإجهاد ويزيد من السرعة والدقة مع مرور الوقت والممارسة المنتظمة',
+                    // فقرات عن التكنولوجيا
+                    'شهد العالم تطوراً هائلاً في مجال التكنولوجيا خلال العقود الأخيرة، حيث أصبحت الحواسيب والهواتف الذكية جزءاً لا يتجزأ من حياتنا اليومية، وأصبحت مهارات الكتابة السريعة شرطاً أساسياً في معظم الوظائف الحديثة',
+                    'الثورة الرقمية غيرت طريقة تواصلنا وعملنا وتعلمنا بشكل جذري، وأصبح إتقان استخدام الحاسوب والكتابة السريعة ضرورة ملحة للنجاح في سوق العمل التنافسي المعاصر الذي يتطلب سرعة وكفاءة في إنجاز المهام',
+                    // فقرات عن أهمية الوقت
+                    'يُعد الوقت من أهم الموارد التي نمتلكها في حياتنا، والكتابة السريعة تساعدنا على توفير الوقت الثمين الذي يمكن استثماره في أنشطة أخرى مفيدة، فالشخص الذي يكتب بسرعة ستين كلمة في الدقيقة يوفر ساعات من العمل مقارنة بمن يكتب ببطء',
+                    'إن تحسين سرعة الكتابة ولو بمعدل عشر كلمات في الدقيقة يمكن أن يوفر لك أياماً من العمل على مدار السنة، وهذا ما يجعل الاستثمار في تعلم الكتابة السريعة استثماراً ذكياً يعود عليك بأرباح كبيرة على المدى الطويل',
+                    // فقرات عن النجاح والطموح
+                    'النجاح في الحياة يتطلب مزيجاً من المهارات المختلفة، ومهارة الكتابة السريعة تُعد من المهارات الأساسية التي تدعم العديد من المجالات الأخرى ككتابة التقارير وإعداد العروض والتواصل عبر البريد الإلكتروني ووسائل التواصل الاجتماعي',
+                    'الطموح والإصرار هما الوقود الذي يحركنا نحو تحقيق أهدافنا، وتعلم مهارة جديدة كالكتابة السريعة يُظهر التزامك بالتطوير الذاتي ورغبتك في أن تصبح نسخة أفضل من نفسك في كل يوم',
+                    // فقرات عن الصحة والوضعية
+                    'الوضعية الصحيحة أثناء الكتابة ليست مجرد نصيحة لزيادة السرعة، بل هي ضرورة صحية للحفاظ على سلامة الظهر والرقبة والمعصمين، فالجلوس الصحيح يمنع الإصابة بمتلازمة النفق الرسغي والآلام المزمنة في الرقبة والظهر',
+                    'التحدث عن أخطاء الكتابة الشائعة، فإن النظر إلى الكيبورد يُعد من أكبر الأخطاء التي تبطئ تقدمك، لذا يجب التدرب على الكتابة دون النظر، واستخدام نتوءات المفاتيح F و J لتحديد موضع السبابتين والبدء من هناك',
+                    // فقرات أدبية وثقافية
+                    'الأدب العربي زاخر بالروائع الخالدة التي تثرى العقل والروح، من شعر المتنبي ونثر الجاحظ إلى روايات نجيب محفوظ وقصص الغسان كنفاني، وكلها تدعونا للقراءة والتأمل والكتابة والإبداع في مختلف مجالات الحياة',
+                    'الحضارة الإسلامية قدمت للإنسانية إرثاً علمياً وثقافياً عظيماً، من العلوم والرياضيات والفلك إلى الطب والفلسفة والأدب، وهذا الإرث يدفعنا للمضي قدماً في طريق العلم والمعرفة والابتكار والتميز',
+                    // فقرات عن العمل والمهنة
+                    'في عالم الأعمال المعاصر، أصبحت الكتابة السريعة والدقيقة مطلباً أساسياً في معظم الوظائف المكتبية، فالموظف القادر على كتابة التقارير ورسائل البريد الإلكتروني بسرعة وكفاءة يوفر وقته ووقت زملائه ويحقق إنتاجية أعلى',
+                    'سوق العمل التنافسي يتطلب مهارات متعددة، ومهارة الكتابة السريعة تمنحك ميزة تنافسية واضحة، خاصة في الوظائف التي تتطلب التواصل الكتابي المستمر أو إدخال البيانات أو كتابة المحتوى الرقمي وإدارة حسابات التواصل',
+                    // فقرات عن التواصل
+                    'وسائل التواصل الاجتماعي أصبحت جزءاً من حياتنا اليومية، والقدرة على الكتابة السريعة تساعدك على التفاعل بشكل أفضل مع منشورات الأصدقاء والعائلة، والرد السريع على الرسائل والمحادثات دون تأخير أو تعب في الأصابع',
+                    'البريد الإلكتروني يظل أداة التواصل الرسمية الأهم في عالم الأعمال، والشخص الذي يكتب رسائله بسرعة ووضوح يترك انطباعاً إيجابياً لدى الزملاء والعملاء، مما يعزز صورته المهنية ويساعد في تقدمه الوظيفي',
+                    // فقرات تحفيزية
+                    'لا تستسلم أبداً عند مواجهة الصعوبات في بداية تعلم الكتابة السريعة، فكل محترف كان يوماً مبتدئاً، والفرق الوحيد هو الاستمرار والممارسة اليومية، وستجد نفسك يوماً بعد يوم تكتب بشكل أسرع وأكثر دقة وثقة',
+                    'حدد هدفاً واضحاً لسرعة الكتابة التي تريد الوصول إليها، وقس تقدمك أسبوعياً، واحتفل بكل تحسن تحققه، فالتحفيز الذاتي والتفكير الإيجابي هما مفتاح الاستمرار حتى تحقيق الهدف المنشود والوصول للمستوى المطلوب'
+                ]
+            },
+            en: {
+                beginner: [
+                    // Home row exercises
+                    'fff fff fff jjj jjj jjj',
+                    'asd asd asd jkl jkl jkl',
+                    'ff jj ff jj ff jj ff jj',
+                    'aa ss dd ff jj kk ll ;;',
+                    'fdsa fdsa fdsa jkl; jkl;',
+                    'asdf asdf asdf ;lkj ;lkj',
+                    'fj fj fj dk dk dk sl sl sl',
+                    'adj adj adj ask ask ask',
+                    // Simple words
+                    'hello hello hello hello',
+                    'home home home home',
+                    'word word word word',
+                    'letter letter letter',
+                    'space space space',
+                    'return return return',
+                    // Short phrases
+                    'dad dad dad mom mom mom',
+                    'sad sad sad glad glad glad',
+                    'fall fall fall call call call',
+                    'pass pass pass pass pass',
+                    'lass lass lass lass lass',
+                    // Home row combinations
+                    'adds adds adds fall fall fall',
+                    'sass sass sass lass lass lass',
+                    'ask ask ask all all all',
+                    'fad fad fad had had had',
+                    'jag jag jag lag lag lag',
+                    // Simple sentences
+                    'a lad had a ball',
+                    'a dad had a fall',
+                    'all had a ball',
+                    'a lass had a bag'
+                ],
+                intermediate: [
+                    // Common pangrams and phrases
+                    'The quick brown fox jumps over the lazy dog',
+                    'Pack my box with five dozen liquor jugs',
+                    'How vexingly quick daft zebras jump',
+                    'The five boxing wizards jump quickly',
+                    'Sphinx of black quartz judge my vow',
+                    // About typing and learning
+                    'Practice makes perfect in typing skills daily',
+                    'Learning to type fast is very useful skill',
+                    'Keep your fingers on the home row keys',
+                    'Daily practice will improve your speed greatly',
+                    'Never look down at the keyboard while typing',
+                    // Technology related
+                    'Computers have changed the way we work and live',
+                    'The internet connects people all around the world',
+                    'Smartphones are essential tools in modern life',
+                    'Programming is a valuable skill to learn today',
+                    'Technology advances rapidly every single year',
+                    // Daily life
+                    'Early to bed and early to rise is healthy',
+                    'Regular exercise keeps your body fit and strong',
+                    'Reading books expands your knowledge and mind',
+                    'Honesty is always the best policy in life',
+                    'Respect others and they will respect you back',
+                    // Nature and environment
+                    'The sun rises every morning in the east',
+                    'The moon shines brightly in the night sky',
+                    'Stars twinkle like diamonds in darkness',
+                    'Oceans and rivers provide fresh water daily',
+                    'Mountains reach high into the cloudy sky',
+                    // Education and knowledge
+                    'Education is the key to success in life',
+                    'Knowledge is treasure that never fades away',
+                    'Books are the best friends of students',
+                    'Teachers build generations and shape futures',
+                    'Schools are houses of learning and growth',
+                    // Proverbs and wisdom
+                    'Time is money so use it wisely always',
+                    'Actions speak louder than words do',
+                    'Where there is a will there is a way',
+                    'Patience is a virtue worth having',
+                    'Knowledge is power in this modern world',
+                    // Motivational sentences
+                    'Success comes to those who work hard',
+                    'Dream big and work hard to achieve',
+                    'Every expert was once a beginner too',
+                    'Never give up on your dreams and goals',
+                    'Believe in yourself and your abilities'
+                ],
+                advanced: [
+                    // Paragraphs about typing and productivity
+                    'Touch typing is a valuable skill that can significantly improve your productivity at work and school. By learning to type without looking at the keyboard, you can focus entirely on your content and ideas, resulting in better quality work produced in less time.',
+                    'The average typing speed is around forty words per minute, but with dedicated practice, you can easily reach sixty or more. Professional typists often exceed eighty words per minute with high accuracy, and some can even type over one hundred words per minute.',
+                    'Remember to take regular breaks while typing to avoid strain and fatigue. Good posture and proper hand position are essential for fast and accurate typing over long periods, and they help prevent repetitive strain injuries that can affect your hands and wrists.',
+                    // Technology and modern life
+                    'The digital revolution has transformed every aspect of our lives, from how we communicate and work to how we learn and entertain ourselves. Computers and smartphones have become indispensable tools, making typing skills more important than ever for success in almost any career.',
+                    'In today\'s competitive job market, typing speed and accuracy are often prerequisites for many positions. Employers value employees who can communicate efficiently through written media, create documents quickly, and enter data accurately without constant corrections.',
+                    // About time management
+                    'Time is one of our most precious resources, and improving your typing speed can save you countless hours over the course of a year. Someone who types at sixty words per minute can complete tasks twice as fast as someone typing at thirty words per minute.',
+                    'Investing time in learning to type faster is like investing in yourself. The hours you spend practicing will come back to you many times over throughout your career, as you complete writing tasks more quickly and have more time for other important activities.',
+                    // Health and ergonomics
+                    'Proper ergonomics while typing is not just about comfort, it is essential for preventing long-term health problems. Sitting correctly with your screen at eye level, your back straight, and your wrists slightly elevated can prevent back pain, neck strain, and carpal tunnel syndrome.',
+                    'Many typing injuries occur because people ignore the early warning signs. If you feel tingling, numbness, or pain in your wrists or hands, take it seriously. Stretch regularly, adjust your workstation, and consider using an ergonomic keyboard to protect your health.',
+                    // Career and professional development
+                    'In the modern workplace, written communication has become increasingly important. Emails, reports, presentations, and documentation all require typing, and being able to produce high-quality written work quickly gives you a significant advantage in any professional environment.',
+                    'Content creators, writers, journalists, and social media managers rely heavily on their typing skills. For these professionals, typing speed directly impacts their earning potential, as faster typing means more content produced in less time and higher productivity overall.',
+                    // Social media and communication
+                    'Social media platforms have transformed how we communicate, and fast typing helps you engage more effectively with your online community. Whether you are responding to comments, writing posts, or participating in live discussions, typing speed enhances your digital presence.',
+                    'Email remains the primary method of professional communication in most industries. Being able to write clear, well-structured emails quickly helps you stay on top of your inbox and respond promptly to colleagues, clients, and business partners around the world.',
+                    // Motivational paragraphs
+                    'Do not be discouraged if progress seems slow at first. Every expert typist started as a beginner, making mistakes and hunting for keys. The difference between those who succeed and those who give up is simply persistence and daily practice, no matter how small.',
+                    'Set specific, measurable goals for your typing improvement, track your progress weekly, and celebrate every milestone you reach. Whether your goal is to type forty, sixty, or eighty words per minute, consistent effort and positive thinking will get you there.',
+                    // Academic and educational
+                    'Students who type quickly have a significant advantage in academic settings. They can take notes more effectively during lectures, complete assignments faster, and participate more actively in online discussions and collaborative projects with classmates and professors.',
+                    'Research papers, essays, and dissertations require extensive writing. Students who can type quickly spend less time on the mechanical act of typing and more time on research, analysis, and critical thinking, resulting in better academic work and higher grades.',
+                    // Literary and cultural
+                    'Great literature throughout history has been shaped by the tools available to writers. From quill pens to typewriters to modern computers, the evolution of writing technology has influenced how authors express their thoughts and how readers experience their work.',
+                    'The ability to type quickly and accurately opens up new possibilities for creative expression. Writers can capture their ideas as fast as they come, without losing their train of thought to the mechanics of typing. This freedom allows for more fluid and natural writing.'
+                ]
+            }
+        };
+
+        // Lessons data
+        const lessons = {
+            beginner: [
+                { num: 1, title: 'الصف الرئيسي - اليد اليمنى', desc: 'تعلم مفاتيح J K L والتبايان', progress: 0 },
+                { num: 2, title: 'الصف الرئيسي - اليد اليسرى', desc: 'تعلم مفاتيح F D S A', progress: 0 },
+                { num: 3, title: 'الصف الرئيسي - الكامل', desc: 'دمج اليدين معاً', progress: 0 },
+                { num: 4, title: 'مفتاح المسافة', desc: 'استخدام الإبهام للمسافة', progress: 0 },
+                { num: 5, title: 'الحروف الأساسية', desc: 'كلمات بسيطة بالصف الرئيسي', progress: 0 },
+                { num: 6, title: 'مراجعة المبتدئ', desc: 'تدريب شامل على الأساسيات', progress: 0 }
+            ],
+            intermediate: [
+                { num: 1, title: 'الصف العلوي - اليمين', desc: 'مفاتيح U I O P', progress: 0 },
+                { num: 2, title: 'الصف العلوي - اليسار', desc: 'مفاتيح R T Y Q W E', progress: 0 },
+                { num: 3, title: 'الصف السفلي - اليمين', desc: 'مفاتيح M , . /', progress: 0 },
+                { num: 4, title: 'الصف السفلي - اليسار', desc: 'مفاتيح Z X C V B N', progress: 0 },
+                { num: 5, title: 'الأرقام الأساسية', desc: 'تعلم صف الأرقام', progress: 0 },
+                { num: 6, title: 'كلمات متوسطة', desc: 'نصوص أطول وأسرع', progress: 0 }
+            ],
+            advanced: [
+                { num: 1, title: 'الرموز الخاصة', desc: 'تعلم ! @ # $ % وغيرها', progress: 0 },
+                { num: 2, title: 'الأقواس والاقتباس', desc: 'تعلم () [] {} ""', progress: 0 },
+                { num: 3, title: 'السرعة العالية', desc: 'تحدي السرعة المتقدمة', progress: 0 },
+                { num: 4, title: 'النصوص الطويلة', desc: 'كتابة فقرات كاملة', progress: 0 },
+                { num: 5, title: 'الدقة المثالية', desc: 'الوصول لـ 100% دقة', progress: 0 },
+                { num: 6, title: 'الاختبار النهائي', desc: 'اختبار شامل للمستوى المتقدم', progress: 0 }
+            ]
+        };
+
+        // State
+        let currentDifficulty = 'beginner';
+        let currentText = '';
+        let startTime = null;
+        let timerInterval = null;
+        let correctChars = 0;
+        let totalChars = 0;
+        let isTyping = false;
+
+        // DOM Elements
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.section');
+        const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+        const textDisplay = document.getElementById('textDisplay');
+        const inputArea = document.getElementById('inputArea');
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const newTextBtn = document.getElementById('newTextBtn');
+        const liveWpm = document.getElementById('liveWpm');
+        const liveAccuracy = document.getElementById('liveAccuracy');
+        const resultsModal = document.getElementById('resultsModal');
+        const closeModal = document.getElementById('closeModal');
+        const lessonsGrid = document.getElementById('lessonsGrid');
+
+        // Initialize
+        function init() {
+            createParticles();
+            setupKeyboardHighlight();
+            renderLessons();
+            loadNewText();
+            animateStats();
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-purple)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Language toggle
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLang = btn.dataset.lang;
+                updateLanguage();
+            });
+        });
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            inputArea.placeholder = t.placeholder;
+            startBtn.textContent = t.start;
+            resetBtn.textContent = t.reset;
+            newTextBtn.textContent = t.newText;
+            loadNewText();
+        }
+
+        // Navigation
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                navTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const sectionId = tab.dataset.section;
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Difficulty selector
+        difficultyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                difficultyBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentDifficulty = btn.dataset.difficulty;
+                renderLessons();
+                loadNewText();
+            });
+        });
+
+        // Render lessons
+        function renderLessons() {
+            const lessonData = lessons[currentDifficulty];
+            lessonsGrid.innerHTML = lessonData.map(lesson => `
+                <div class="lesson-card" onclick="selectLesson(${lesson.num})">
+                    <div class="lesson-number">${lesson.num}</div>
+                    <h4 class="lesson-title">${lesson.title}</h4>
+                    <p class="lesson-desc">${lesson.desc}</p>
+                    <div class="lesson-progress">
+                        <div class="lesson-progress-bar" style="width: ${lesson.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectLesson(num) {
+            // Navigate to practice section with specific lesson
+            navTabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-section="practice"]').classList.add('active');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById('practice').classList.add('active');
+            loadNewText();
+        }
+
+        // Load new text for practice
+        function loadNewText() {
+            const samples = textSamples[currentLang][currentDifficulty];
+            currentText = samples[Math.floor(Math.random() * samples.length)];
+            renderText();
+            inputArea.value = '';
+            resetStats();
+        }
+
+        // Render text display
+        function renderText() {
+            const typed = inputArea.value;
+            let html = '';
+            
+            for (let i = 0; i < currentText.length; i++) {
+                let charClass = 'char';
+                if (i < typed.length) {
+                    charClass += typed[i] === currentText[i] ? ' correct' : ' incorrect';
+                } else if (i === typed.length) {
+                    charClass += ' current';
+                }
+                html += `<span class="${charClass}">${currentText[i]}</span>`;
+            }
+            
+            textDisplay.innerHTML = html;
+            textDisplay.classList.toggle('english', currentLang === 'en');
+        }
+
+        // Reset stats
+        function resetStats() {
+            startTime = null;
+            correctChars = 0;
+            totalChars = 0;
+            isTyping = false;
+            if (timerInterval) clearInterval(timerInterval);
+            liveWpm.textContent = '0';
+            liveAccuracy.textContent = '100%';
+        }
+
+        // Input handling
+        inputArea.addEventListener('input', () => {
+            if (!isTyping && inputArea.value.length > 0) {
+                isTyping = true;
+                startTime = new Date();
+                timerInterval = setInterval(updateStats, 100);
+            }
+            
+            renderText();
+            updateStats();
+            highlightKey();
+            
+            // Check completion
+            if (inputArea.value.length >= currentText.length) {
+                completeRound();
+            }
+        });
+
+        // Update stats
+        function updateStats() {
+            if (!startTime) return;
+            
+            const typed = inputArea.value;
+            const timeElapsed = (new Date() - startTime) / 1000 / 60; // minutes
+            const wordsTyped = typed.length / 5; // standard word = 5 chars
+            
+            // Calculate WPM
+            const wpm = Math.round(wordsTyped / timeElapsed) || 0;
+            liveWpm.textContent = wpm;
+            
+            // Calculate accuracy
+            correctChars = 0;
+            for (let i = 0; i < typed.length; i++) {
+                if (typed[i] === currentText[i]) correctChars++;
+            }
+            totalChars = typed.length;
+            const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+            liveAccuracy.textContent = accuracy + '%';
+            
+            // Update progress bar
+            const progress = (typed.length / currentText.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Complete round
+        function completeRound() {
+            clearInterval(timerInterval);
+            isTyping = false;
+            
+            const wpm = liveWpm.textContent;
+            const accuracy = liveAccuracy.textContent;
+            
+            document.getElementById('modalWpm').textContent = wpm;
+            document.getElementById('modalAccuracy').textContent = accuracy;
+            resultsModal.classList.add('active');
+            
+            // Update main stats
+            document.getElementById('statWpm').textContent = wpm;
+            document.getElementById('statAccuracy').textContent = accuracy;
+        }
+
+        // Highlight current key on virtual keyboard
+        function highlightKey() {
+            const currentIndex = inputArea.value.length;
+            if (currentIndex >= currentText.length) return;
+            
+            const currentChar = currentText[currentIndex].toLowerCase();
+            const keys = document.querySelectorAll('#liveKeyboard .key');
+            
+            keys.forEach(key => {
+                key.classList.remove('active');
+                const arLetter = key.querySelector('.ar-letter');
+                const enLetter = key.querySelector('.en-letter');
+                
+                if (currentLang === 'ar' && arLetter && arLetter.textContent === currentChar) {
+                    key.classList.add('active');
+                } else if (currentLang === 'en' && enLetter && enLetter.textContent.toLowerCase() === currentChar) {
+                    key.classList.add('active');
+                } else if (key.textContent.trim().toLowerCase() === currentChar) {
+                    key.classList.add('active');
+                }
+            });
+        }
+
+        // Setup keyboard highlight
+        function setupKeyboardHighlight() {
+            const liveKeyboard = document.getElementById('liveKeyboard');
+            liveKeyboard.innerHTML = document.getElementById('keyboard').innerHTML;
+        }
+
+        // Button handlers
+        startBtn.addEventListener('click', () => {
+            inputArea.focus();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            inputArea.value = '';
+            renderText();
+            resetStats();
+            document.getElementById('progressBar').style.width = '0%';
+        });
+
+        newTextBtn.addEventListener('click', loadNewText);
+
+        closeModal.addEventListener('click', () => {
+            resultsModal.classList.remove('active');
+            loadNewText();
+        });
+
+        // Animate stats on load
+        function animateStats() {
+            animateValue('statWpm', 0, 0, 1000);
+            animateValue('statAccuracy', 0, 0, 1000, '%');
+            animateValue('statLessons', 0, 0, 1000);
+            animateValue('statStreak', 0, 0, 1000);
+        }
+
+        function animateValue(id, start, end, duration, suffix = '') {
+            const element = document.getElementById(id);
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.round(current) + suffix;
+            }, 16);
+        }
+
+        // Keyboard shortcuts for demo
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+            }
+        });
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
